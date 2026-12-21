@@ -1,0 +1,327 @@
+:root {
+    --scfwc-green: #0b4b31;
+    --scfwc-green-dark: #073a27;
+    --scfwc-gold: #d3a243;
+    --scfwc-gold-light: #efd39a;
+    --scfwc-cream: #fbf5ea;
+    --scfwc-text: #172119;
+    --scfwc-muted: #69716c;
+    --scfwc-border: #e7e0d5;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+    min-height: 100%;
+}
+
+body.scfwc-login-page {
+    margin: 0;
+    background: #f5f2eb;
+    color: var(--scfwc-text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.scfwc-login-shell {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(340px, 0.95fr) minmax(420px, 1.05fr);
+}
+
+.scfwc-login-brand {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: clamp(36px, 5vh, 64px) clamp(36px, 4.5vw, 64px);
+    background:
+        radial-gradient(circle at 90% 10%, rgba(211,162,67,.18), transparent 28%),
+        linear-gradient(145deg, #0b4b31, #052f20);
+    color: #fff;
+}
+
+.scfwc-login-brand::before,
+.scfwc-login-brand::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+}
+
+.scfwc-login-brand::before { width: 420px; height: 420px; right: -220px; top: -180px; }
+.scfwc-login-brand::after { width: 300px; height: 300px; left: -180px; bottom: -190px; }
+
+.scfwc-login-brand-inner { position: relative; z-index: 2; max-width: 560px; }
+
+.scfwc-brand-mark { width: 52px; height: 38px; margin-bottom: 12px; }
+.scfwc-brand-mark svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 10px rgba(0,0,0,.18)); }
+
+.scfwc-brand-name {
+    display: flex;
+    align-items: baseline;
+    margin: 0 0 clamp(18px, 2.5vh, 32px);
+    font-size: 26px;
+    letter-spacing: -1px;
+}
+.scfwc-brand-name strong { font-weight: 750; }
+.scfwc-brand-name span { color: var(--scfwc-gold-light); font-weight: 500; }
+
+.scfwc-login-brand h1 {
+    max-width: 600px;
+    margin: 0 0 16px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 3.6vw, 50px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -1.2px;
+}
+
+.scfwc-login-brand > .scfwc-login-brand-inner > p:not(.scfwc-brand-name) {
+    max-width: 540px;
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: 14.5px;
+    line-height: 1.65;
+}
+
+.scfwc-login-brand ul {
+    display: grid;
+    gap: 11px;
+    margin: clamp(20px, 3vh, 30px) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.scfwc-login-brand li {
+    position: relative;
+    padding-left: 28px;
+    color: rgba(255,255,255,.88);
+    font-size: 13px;
+}
+
+.scfwc-login-brand li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 19px;
+    height: 19px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(211,162,67,.17);
+    color: var(--scfwc-gold-light);
+    font-size: 11px;
+}
+
+.scfwc-login-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(32px, 4.5vh, 52px) clamp(32px, 4vw, 54px);
+    background: #fff;
+}
+
+.scfwc-login-card { width: 100%; max-width: 480px; }
+
+.scfwc-login-heading > span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--scfwc-gold);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.8px;
+}
+
+.scfwc-login-heading h2 {
+    margin: 0 0 8px;
+    color: var(--scfwc-green);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -.7px;
+}
+
+.scfwc-login-heading p {
+    margin: 0 0 clamp(18px, 2.5vh, 26px);
+    color: var(--scfwc-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.scfwc-login-alert {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border: 1px solid #f0d1cd;
+    border-left: 4px solid #b74b42;
+    border-radius: 8px;
+    background: #fff7f6;
+    color: #7e322c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.scfwc-login-form { display: grid; }
+
+.scfwc-login-form > label {
+    margin: 0 0 6px;
+    color: #36443c;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.scfwc-login-form > input,
+.scfwc-password-wrap input {
+    width: 100%;
+    height: 48px;
+    margin: 0 0 15px;
+    padding: 0 15px;
+    border: 1px solid #d9ddd9;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #1d2a22;
+    font: inherit;
+    font-size: 13px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.scfwc-login-form > input:focus,
+.scfwc-password-wrap input:focus {
+    border-color: var(--scfwc-green);
+    box-shadow: 0 0 0 3px rgba(11,75,49,.08);
+}
+
+.scfwc-password-wrap { position: relative; }
+.scfwc-password-wrap input { padding-right: 48px; }
+
+.scfwc-password-toggle {
+    width: 38px;
+    height: 38px;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #7b847e;
+    cursor: pointer;
+}
+.scfwc-password-toggle:hover { background: #f5f2eb; color: var(--scfwc-green); }
+.scfwc-password-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.scfwc-login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 0 0 20px;
+}
+
+.scfwc-remember { display: inline-flex; align-items: center; gap: 8px; color: #626b65; font-size: 11.5px; cursor: pointer; }
+.scfwc-remember input { accent-color: var(--scfwc-green); }
+.scfwc-login-options a { color: var(--scfwc-green); font-size: 11.5px; font-weight: 700; text-decoration: none; }
+.scfwc-login-options a:hover { color: var(--scfwc-gold); }
+
+.scfwc-login-submit {
+    width: 100%;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--scfwc-green);
+    color: #fff;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+.scfwc-login-submit:hover { background: var(--scfwc-green-dark); transform: translateY(-1px); }
+.scfwc-login-submit svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.scfwc-login-footnote {
+    margin: 18px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--scfwc-border);
+    color: #929893;
+    font-size: 10.5px;
+    line-height: 1.6;
+}
+
+/* Desktop viewport fit guarantee — no vertical scrolling */
+@media (min-width: 900px) {
+    html,
+    body {
+        height: 100%;
+        max-height: 100vh;
+        max-height: 100svh;
+        overflow: hidden;
+    }
+
+    .scfwc-login-shell {
+        height: 100vh;
+        height: 100svh;
+        max-height: 100vh;
+        max-height: 100svh;
+        overflow: hidden;
+    }
+
+    .scfwc-login-panel {
+        overflow-y: auto;
+    }
+}
+
+/* Tablet and mobile: allow natural vertical scrolling */
+@media (max-width: 899px) {
+    html,
+    body {
+        height: auto;
+        min-height: 100%;
+        overflow-y: auto;
+    }
+
+    .scfwc-login-shell {
+        min-height: 100vh;
+        height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .scfwc-login-brand {
+        min-height: 380px;
+        padding: 44px 28px;
+    }
+
+    .scfwc-login-brand h1 {
+        font-size: 40px;
+    }
+
+    .scfwc-login-panel {
+        padding: 44px 24px;
+    }
+}
+
+@media (max-width: 520px) {
+    .scfwc-login-brand { min-height: 340px; padding: 34px 20px; }
+    .scfwc-brand-name { margin-bottom: 22px; }
+    .scfwc-login-brand h1 { font-size: 32px; }
+    .scfwc-login-brand ul { display: none; }
+    .scfwc-login-panel { padding: 32px 18px; }
+    .scfwc-login-heading h2 { font-size: 28px; }
+    .scfwc-login-options { align-items: flex-start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}
